@@ -21,6 +21,9 @@ jobs:
           LOADER=$(curl -s https://meta.fabricmc.net/v2/versions/loader | python3 -c "import sys,json;print([x for x in json.load(sys.stdin) if x['stable']][0]['version'])")
           echo "yarn=$YARN api=$API loader=$LOADER"
           sed -i "s|YARN_V|$YARN|; s|API_V|$API|; s|LOADER_V|$LOADER|" build.gradle
+      - name: Loom surumleri
+        run: |
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -10 | tr '\n' ' '; echo
       - run: gradle build --stacktrace
       - name: Jar indirme sayfasi
         env:
