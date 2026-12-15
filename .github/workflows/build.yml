@@ -13,7 +13,7 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14.3'
+          gradle-version: '9.2.1'
       - name: Surumleri bul
         run: |
           YARN=$(curl -s https://meta.fabricmc.net/v2/versions/yarn/1.21.11 | python3 -c "import sys,json;print(json.load(sys.stdin)[0]['version'])")
