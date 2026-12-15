@@ -23,7 +23,7 @@ jobs:
           sed -i "s|YARN_V|$YARN|; s|API_V|$API|; s|LOADER_V|$LOADER|" build.gradle
       - name: Loom surumleri
         run: |
-          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tail -10 | tr '\n' ' '; echo
+          curl -s https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -o '<version>[^<]*</version>' | grep -E '1\.1[3-5]' | tr '\n' ' '; echo
       - run: gradle build --stacktrace
       - name: Jar indirme sayfasi
         env:
