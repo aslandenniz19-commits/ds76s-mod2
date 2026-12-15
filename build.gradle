@@ -1,0 +1,18 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.14-SNAPSHOT'
+}
+
+version = '2.1.0'
+group = 'com.ds76s'
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:YARN_V:v2'
+    modImplementation 'net.fabricmc:fabric-loader:LOADER_V'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:API_V'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
